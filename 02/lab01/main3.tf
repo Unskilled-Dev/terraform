@@ -49,7 +49,7 @@ resource "aws_route_table" "myPriRT" {
 
   route {
     cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.myNAT-GW.id
+    nat_gateway_id = aws_nat_gateway.myNAT-GW.id
   }
 
   tags = {
@@ -107,7 +107,7 @@ resource "aws_instance" "myPriEC2" {
   ami                    = data.aws_ami.myAMI.id
   instance_type          = "t3.micro"
   subnet_id              = aws_subnet.myPriSN.id
-  key_name               = "mykeypair2"
+  key_name               = aws_key_pair.mykeypair2.key_name
   vpc_security_group_ids = [aws_security_group.myPriSG.id]
 
 
