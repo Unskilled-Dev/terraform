@@ -113,11 +113,11 @@ resource "aws_instance" "myPriEC2" {
 
   user_data_replace_on_change = true
   user_data                   = <<-EOF
-    #!/bin/bash
-    dnf install -y httpd
-    echo "My WEB" > /var/www/html/index.html
-    systemctl start httpd
-    EOF
+      #!/bin/bash
+      dnf install -y httpd
+      echo "My WEB" > /var/www/html/index.html
+      systemctl start httpd
+      EOF
 
   tags = {
     Name = "myPriEC2"
