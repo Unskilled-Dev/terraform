@@ -3,7 +3,7 @@ provider "aws" {
 }
 
 resource "aws_security_group" "allow_80" {
-  name        = "${var.security_group_name}"
+  name        = var.security_group_name
   description = "Allow TLS inbound traffic and all outbound traffic"
 
   tags = {
@@ -15,7 +15,7 @@ resource "aws_vpc_security_group_ingress_rule" "allow_80_http" {
   security_group_id = aws_security_group.allow_80.id
   cidr_ipv4         = "0.0.0.0/0"
   from_port         = var.web_port
-  to_port           = "${var.web_port}"
+  to_port           = var.web_port
   ip_protocol       = "tcp"
 }
 

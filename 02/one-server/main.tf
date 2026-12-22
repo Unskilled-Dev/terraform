@@ -16,7 +16,7 @@ resource "aws_instance" "example" {
   ami           = "ami-0f96abf95aafa8434"
   instance_type = "t3.micro"
 
-tags = {
+  tags = {
     Name = "HelloWorld"
-    }
+  }
 }
