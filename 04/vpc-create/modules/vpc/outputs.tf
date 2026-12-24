@@ -6,5 +6,3 @@ output "subnet_id" {
   value = aws_subnet.myPubSN.id
 }
 
-
-

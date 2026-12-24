@@ -22,7 +22,3 @@ variable "pubrt_tag" {
   default = { Name = "myPubRT" }
 }
 
-variable "" {
-  
-}
-
