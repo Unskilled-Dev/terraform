@@ -89,3 +89,6 @@ local.env
 #############################################
 # End of Terraform Global .gitignore
 #############################################
+
+# --- Terraform backup directories ---
+.terraform_backup*/
