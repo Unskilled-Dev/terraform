@@ -1,0 +1,26 @@
+version: 0.2
+
+env:
+  variables:
+    APP_DIR: minipro3/app
+
+phases:
+  pre_build:
+    commands:
+      - test -n "${ECR_REPOSITORY_URL}"
+      - test -n "${CONTAINER_NAME}"
+      - test -n "${CODEBUILD_RESOLVED_SOURCE_VERSION}"
+      - ECR_REGISTRY="${ECR_REPOSITORY_URL%%/*}"
+      - aws ecr get-login-password --region "${AWS_DEFAULT_REGION}" | docker login --username AWS --password-stdin "${ECR_REGISTRY}"
+      - IMAGE_URI="${ECR_REPOSITORY_URL}:${CODEBUILD_RESOLVED_SOURCE_VERSION}"
+  build:
+    commands:
+      - docker build -t "${IMAGE_URI}" "${CODEBUILD_SRC_DIR}/${APP_DIR}"
+  post_build:
+    commands:
+      - docker push "${IMAGE_URI}"
+      - printf '[{"name":"%s","imageUri":"%s"}]' "${CONTAINER_NAME}" "${IMAGE_URI}" > "${CODEBUILD_SRC_DIR}/imagedefinitions.json"
+
+artifacts:
+  files:
+    - imagedefinitions.json
